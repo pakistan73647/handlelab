@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100d1c">
+<title>HandleLab — Fancy Username Maker</title>
+<style>
+:root{--bg:#0d0b16;--panel:#171426;--panel2:#211b35;--text:#f7f3ff;--muted:#aaa1bf;--pink:#ff5ca8;--violet:#9b7bff;--line:#332b49}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#30204c 0,transparent 42%),radial-gradient(ellipse at 95% 10%,#421c3c 0,transparent 32%),var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh}
+.wrap{max-width:1050px;margin:auto;padding:28px 18px 60px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:34px}.logo{font-size:22px;font-weight:900;letter-spacing:-1px}.logo span{color:var(--pink)}.tag{color:#d6c8ff;background:#ffffff0d;border:1px solid var(--line);padding:8px 12px;border-radius:30px;font-size:12px}
+.hero{text-align:center;margin:35px auto 28px;max-width:720px}.eyebrow{color:#ff8bc1;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(34px,7vw,58px);line-height:1.05;margin:12px 0;background:linear-gradient(90deg,#fff,#ff9bc9,#ad98ff);color:transparent;background-clip:text}.hero p{color:var(--muted);font-size:15px;line-height:1.6}
+.panel{background:#171426eF;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 20px 70px #0005;margin-bottom:18px}.fieldlabel{display:block;font-size:13px;font-weight:750;margin:0 0 9px}.inputrow{display:flex;gap:10px}.inputrow input,.search{width:100%;background:#0e0b18;border:1px solid #403657;border-radius:12px;padding:14px 15px;color:white;font-size:15px;outline:none}.inputrow input:focus,.search:focus{border-color:var(--violet)}button,select{font:inherit}.primary{border:0;border-radius:12px;padding:13px 20px;color:#fff;font-weight:800;background:linear-gradient(100deg,#8d67ff,#f34d9d);cursor:pointer}.primary:hover{filter:brightness(1.12)}.filters{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.filters select{width:100%;background:#0e0b18;color:#eee;border:1px solid #403657;padding:12px;border-radius:11px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0 12px;flex-wrap:wrap}.toolbar h2{font-size:18px;margin:0}.count{font-size:12px;color:#c5b9df}.fontgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fontcard{background:linear-gradient(145deg,#211a35,#151222 72%);border:1px solid #49385f;border-radius:16px;padding:15px;min-width:0;box-shadow:0 8px 24px #0003;transition:transform .18s,border-color .18s,box-shadow .18s}.fontcard:hover{transform:translateY(-3px);border-color:#b06cff;box-shadow:0 12px 30px #a44cff22}.fonthead{display:flex;justify-content:space-between;gap:8px;color:#d7b9ff;font-size:11px;margin-bottom:10px}.fonthead span:last-child{color:#ff9bc9;text-align:right}.preview{font-size:21px;line-height:1.5;overflow-wrap:anywhere;min-height:42px;margin:10px 0 14px;text-shadow:0 0 18px #d56cff35}.actions{display:flex;gap:8px}.smallbtn{background:#29223d;border:1px solid #473a60;color:#eee;border-radius:9px;padding:8px 11px;font-size:12px;cursor:pointer}.smallbtn:hover{border-color:#a88aff}.smallbtn.copy{background:#35234b;color:#ffd2e8}.searchrow{display:flex;gap:10px;align-items:center}.searchrow .search{max-width:300px}.hint{color:var(--muted);font-size:12px;line-height:1.5;margin-top:14px}.footer{text-align:center;color:#817894;font-size:12px;padding:22px}
+@media(max-width:650px){.filters{grid-template-columns:1fr}.fontgrid{grid-template-columns:1fr}.inputrow{flex-direction:column}.inputrow .primary{width:100%}.panel{padding:16px}.hero{margin-top:24px}}
+
+.ad-slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;margin:20px auto;padding:14px;background:#171426cc;border:1px solid #49385f;border-radius:16px;max-width:100%;overflow:hidden;text-align:center}
+.ad-label{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#9386ad;font-weight:800}
+.ad-native{width:100%;max-width:680px;min-height:90px}
+.ad-banner-wide{width:100%;max-width:320px;min-height:50px}
+.ad-banner-box{width:100%;max-width:300px;min-height:250px}
+.ad-smartlink{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:12px;text-decoration:none;color:#fff;font-weight:800;background:linear-gradient(100deg,#8d67ff,#f34d9d);box-shadow:0 8px 24px #a44cff30}
+.ad-smartlink:hover{filter:brightness(1.12)}
+
+</style>
+<script data-cfasync="false" src="https://afders.org/1/82c76be9ea8a2f159e6c49ee067cb0b3"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="logo">Handle<span>Lab</span> ✦</div><div class="tag">100+ fancy text styles</div></header>
+<section class="hero"><div class="eyebrow">Your name, your vibe</div><h1>Make your username<br>stand out.</h1><p>Type a name, explore 200+ stylish fonts and emoji designs, and copy your favourite look instantly.</p></section>
+<section class="panel">
+<label class="fieldlabel" for="keyword">Enter your name or username</label>
+<div class="inputrow"><input id="keyword" maxlength="24" value="" placeholder="Type your name here..."><button class="primary" id="generate">Generate styles ✨</button></div>
+<div class="filters">
+<div><label class="fieldlabel" for="category">Category</label><select id="category"><option>All styles</option><option>Bold & strong</option><option>Script & cursive</option><option>Gothic & edgy</option><option>Bubble & cute</option><option>Symbols & decorated</option><option>Emoji designs</option><option>Minimal & clean</option></select></div>
+<div><label class="fieldlabel" for="sort">Display</label><select id="sort"><option value="all">All fonts</option><option value="az">A–Z style name</option></select></div>
+<div><label class="fieldlabel" for="search">Find a style</label><input class="search" id="search" placeholder="Search fonts..."></div>
+</div>
+<div class="hint">Tip: These are Unicode character styles. Some apps accept them in display names and bios, but may not allow them as account login usernames.</div>
+</section>
+
+<section class="ad-slot ad-native" aria-label="Advertisement">
+  <div class="ad-label">Advertisement</div>
+  <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/4856faa6b28ca3fa10b0ca7ae2"></script>
+  <div id="container-4856faa6b28ca3fa10b0ca7ae2"></div>
+</section>
+
+<div class="toolbar"><h2>Emoji styles are ready ✨</h2><div class="searchrow"><span class="count" id="count">Loading styles…</span><button class="smallbtn" id="copyAll">Copy all</button></div></div>
+<div class="fontgrid" id="fontgrid"></div>
+
+<section class="ad-slot ad-banner-box" aria-label="Advertisement">
+  <div class="ad-label">Advertisement</div>
+  <script>
+    atOptions = {'key':'60494ed24779ad7a53a93767156005f9','format':'iframe','height':250,'width':300,'params':{}};
+  </script>
+  <script data-cfasync="false" src="https://bicea.org/22/60494ed24779ad7a53a93767156005f9"></script>
+</section>
+
+
+<section class="ad-slot ad-banner-wide" aria-label="Advertisement">
+  <div class="ad-label">Advertisement</div>
+  <script>
+    atOptions = {'key':'4427f192c9407f8a5d6d4504c85d75a1','format':'iframe','height':50,'width':320,'params':{}};
+  </script>
+  <script data-cfasync="false" src="https://bicea.org/22/4427f192c9407f8a5d6d4504c85d75a1"></script>
+</section>
+
+
+<div class="ad-slot" aria-label="Sponsored link">
+  <div class="ad-label">Sponsored link</div>
+  <a class="ad-smartlink" href="https://arwf.org/4/eb8596e3ad2d3ee18080b827d86bcf2b" target="_blank" rel="nofollow sponsored noopener">Explore sponsored offer ↗</a>
+</div>
+
+<div class="footer">HandleLab · Create a name that feels like you ✦</div>
+</div>
+<script>
+const maps = {
+bold:{A:0x1D400,a:0x1D41A}, italic:{A:0x1D434,a:0x1D44E},
+boldItalic:{A:0x1D468,a:0x1D482}, script:{A:0x1D49C,a:0x1D4B6},
+boldScript:{A:0x1D4D0,a:0x1D4EA}, fraktur:{A:0x1D504,a:0x1D51E},
+boldFraktur:{A:0x1D56C,a:0x1D586}, double:{A:0x1D538,a:0x1D552},
+sans:{A:0x1D5A0,a:0x1D5BA}, sansBold:{A:0x1D5D4,a:0x1D5EE},
+sansItalic:{A:0x1D608,a:0x1D622}, sansBoldItalic:{A:0x1D63C,a:0x1D656},
+mono:{A:0x1D670,a:0x1D68A}, circled:{A:0x24B6,a:0x24D0},
+negative:{A:0x1F150,a:0x1F150}, squared:{A:0x1F130,a:0x1F130}
+};
+function mapText(s,type){const m=maps[type];return [...s].map(ch=>{let n=ch.charCodeAt(0),base=null;if(n>=65&&n<=90)base=m.A+n-65;else if(n>=97&&n<=122)base=m.a+n-97;else if(type==='circled'&&n>=48&&n<=57)return String.fromCodePoint(0x2460+n-49);else return ch;
+if(type==='negative'||type==='squared'){const specials={A:0x1F150,B:0x1F151,C:0x1F152,D:0x1F153,E:0x1F154,F:0x1F155,G:0x1F156,H:0x1F157,I:0x1F158,J:0x1F159,K:0x1F15A,L:0x1F15B,M:0x1F15C,N:0x1F15D,O:0x1F15E,P:0x1F15F,Q:0x1F160,R:0x1F161,S:0x1F162,T:0x1F163,U:0x1F164,V:0x1F165,W:0x1F166,X:0x1F167,Y:0x1F168,Z:0x1F169};return specials[ch]?String.fromCodePoint(specials[ch]):ch;}
+return String.fromCodePoint(base);}).join('');}
+const styles=[];
+const add=(name,fn,cat)=>styles.push({name,fn,cat});
+const baseTypes=[
+['Bold','bold','Bold & strong'],['Italic','italic','Minimal & clean'],['Bold Italic','boldItalic','Bold & strong'],['Cursive Script','script','Script & cursive'],['Bold Script','boldScript','Script & cursive'],['Gothic','fraktur','Gothic & edgy'],['Bold Gothic','boldFraktur','Gothic & edgy'],['Double Struck','double','Bold & strong'],['Sans Serif','sans','Minimal & clean'],['Sans Bold','sansBold','Bold & strong'],['Sans Italic','sansItalic','Minimal & clean'],['Sans Bold Italic','sansBoldItalic','Bold & strong'],['Monospace','mono','Minimal & clean'],['Circled','circled','Bubble & cute'],['Negative Circle','negative','Symbols & decorated'],['Squared','squared','Symbols & decorated']
+];
+baseTypes.forEach(([n,t,c])=>add(n,s=>mapText(s,t),c));
+const wraps=[
+['♡ {x} ♡','Symbols & decorated'],['꧁ {x} ꧂','Gothic & edgy'],['『 {x} 』','Gothic & edgy'],['【 {x} 】','Symbols & decorated'],['★彡 {x} 彡★','Symbols & decorated'],['✦ {x} ✦','Symbols & decorated'],['༺ {x} ༻','Gothic & edgy'],['乂 {x} 乂','Gothic & edgy'],['亗 {x} 亗','Gothic & edgy'],['ツ {x} ツ','Symbols & decorated'],['𓆩 {x} 𓆪','Gothic & edgy'],['୨୧ {x} ୨୧','Bubble & cute'],['꒰ {x} ꒱','Bubble & cute'],['☾ {x} ☽','Symbols & decorated'],['ミ★ {x} ★彡','Symbols & decorated'],['• {x} •','Minimal & clean'],['_ {x} _','Minimal & clean'],['xX {x} Xx','Gothic & edgy'],['彡 {x} 彡','Gothic & edgy'],['♛ {x} ♛','Symbols & decorated']
+];
+wraps.forEach(([w,c])=>add('Decorated '+(styles.length+1),s=>w.replaceAll('{x}',s),c));
+const accents=['ꜰ{x}','ᴳᴼᴰ {x}','ᵛⁱᵖ {x}','{x}ツ','{x}メ','{x}々','{x}〆','{x}乛','{x}࿐','{x}⚡','{x}✓','{x}®','{x}™','{x}★','{x}♡','{x}ღ','{x}シ','{x}彡','{x}么','{x}亗','{x}✿','{x}❀','{x}☯','{x}♕','{x}♚','{x}♠','{x}♣','{x}♦','{x}♥','{x}☠','{x}☄','{x}☾','{x}☽','{x}✧','{x}✦','{x}∞','{x}༒','{x}࿇','{x}⸙','{x}᭄'];
+accents.forEach((w,i)=>add('Symbol Style '+(i+1),s=>w.replace('{x}',s),'Symbols & decorated'));
+const small=s=>[...s].map(ch=>{const k='abcdefghijklmnopqrstuvwxyz';const v='ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖᑫʳˢᵗᵘᵛʷˣʸᶻ';let i=k.indexOf(ch.toLowerCase());return i<0?ch:v[i]}).join('');
+const variants=[
+['Small Caps',s=>s.toUpperCase().replace(/[A-Z]/g,c=>'ᴬᴮᶜᴰᴱᶠᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾQᴿˢᵀᵁⱽᵂXYZ'[c.charCodeAt(0)-65]||c),'Minimal & clean'],
+['Superscript',small,'Bubble & cute'],
+['Spaced Out',s=>[...s].join(' '),'Minimal & clean'],
+['Wide Spacing',s=>[...s].join('  '),'Minimal & clean'],
+['Dot Separated',s=>[...s].join(' · '),'Symbols & decorated'],
+['Star Separated',s=>[...s].join(' ★ '),'Symbols & decorated'],
+['Heart Separated',s=>[...s].join(' ♡ '),'Bubble & cute'],
+['Underscore',s=>'_'+s.split('').join('_')+'_','Minimal & clean'],
+['Slash Style',s=>'/ '+s.split('').join('/')+' /','Gothic & edgy'],
+['Wave Style',s=>'〜'+s.split('').join('~')+'〜','Bubble & cute'],
+['Tiny Brackets',s=>'﹝'+s+'﹞','Bubble & cute'],
+['Fullwidth',s=>[...s].map(c=>c===' '?c:String.fromCharCode(c.charCodeAt(0)+0xFEE0)).join(''),'Minimal & clean']
+];
+variants.forEach(([n,f,c])=>add(n,f,c));
+const prefixes=['『{x}』','【{x}】','《{x}》','〈{x}〉','「{x}」','〔{x}〕','〖{x}〗','〘{x}〙','〚{x}〛','༄{x}༄','✧{x}✧','✰{x}✰','❖{x}❖','♔{x}♔','☘{x}☘','☁{x}☁','☂{x}☂','⚜{x}⚜','❥{x}❥','ღ{ x }ღ'];
+prefixes.forEach((w,i)=>add('Frame Style '+(i+1),s=>w.replace('{x}',s).replaceAll('{ x }',s),'Symbols & decorated'));
+const suffixes=['亗','ツ','么','メ','彡','〆','乂','࿐','᭄','シ','ღ','♡','✿','★','⚡','✓','♛','♕','∞','☯','☠','❀','✧','✦','❥','®','™','々','乛','⸙'];
+suffixes.forEach((x,i)=>add('Signature '+(i+1),s=>s+x,'Symbols & decorated'));
+const prefixes2=['亗','ツ','么','メ','彡','〆','乂','࿐','᭄','シ','ღ','♡','✿','★','⚡','♛','♕','☯','☠','✧'];
+prefixes2.forEach((x,i)=>add('Prefix '+(i+1),s=>x+s,'Symbols & decorated'));
+
+const emojiDesigns = [
+['👑 {x} 👑','Royal'],['💎 {x} 💎','Luxury'],['🦋 {x} 🦋','Cute'],['🌸 {x} 🌸','Cute'],
+['⚡ {x} ⚡','Gaming'],['🔥 {x} 🔥','Gaming'],['🐉 {x} 🐉','Gaming'],['☠️ {x} ☠️','Gaming'],
+['🖤 {x} 🖤','Dark'],['🥀 {x} 🥀','Dark'],['🌙 {x} 🌙','Aesthetic'],['✨ {x} ✨','Aesthetic'],
+['💫 {x} 💫','Aesthetic'],['🌈 {x} 🌈','Cute'],['🍒 {x} 🍒','Cute'],['🐼 {x} 🐼','Cute'],
+['🐺 {x} 🐺','Gaming'],['🦅 {x} 🦅','Gaming'],['🚀 {x} 🚀','Gaming'],['🎯 {x} 🎯','Gaming'],
+['💜 {x} 💜','Love'],['💕 {x} 💕','Love'],['❤️‍🔥 {x} ❤️‍🔥','Love'],['💖 {x} 💖','Love'],
+['🧿 {x} 🧿','Aesthetic'],['🪐 {x} 🪐','Aesthetic'],['🌊 {x} 🌊','Aesthetic'],['☁️ {x} ☁️','Aesthetic'],
+['🎀 {x} 🎀','Cute'],['🧸 {x} 🧸','Cute'],['🍓 {x} 🍓','Cute'],['🐥 {x} 🐥','Cute'],
+['🏆 {x} 🏆','Royal'],['♛ {x} ♛','Royal'],['⚜️ {x} ⚜️','Royal'],['💰 {x} 💰','Luxury'],
+['👻 {x} 👻','Fun'],['😈 {x} 😈','Fun'],['🤍 {x} 🤍','Love'],['🌟 {x} 🌟','Aesthetic'],
+['꧁💠 {x} 💠꧂','Luxury'],['༺🔥 {x} 🔥༻','Gaming'],['『🖤 {x} 🖤』','Dark'],
+['♡₊˚ {x} ˚₊♡','Love'],['✧･ﾟ: {x} :･ﾟ✧','Aesthetic'],['★彡💫 {x} 💫彡★','Aesthetic'],
+['𓆩🦋 {x} 🦋𓆪','Cute'],['⚡亗 {x} 亗⚡','Gaming'],['👑『{x}』👑','Royal'],
+['☾⋆ {x} ⋆☽','Aesthetic'],['💗୨୧ {x} ୨୧💗','Love'],['🐉༒{x}༒🐉','Gaming'],
+['🌸꒰ {x} ꒱🌸','Cute'],['💎『{x}』💎','Luxury'],['🪽 {x} 🪽','Aesthetic'],
+['🕊️ {x} 🕊️','Aesthetic'],['🍀 {x} 🍀','Fun'],['🎧 {x} 🎧','Fun'],
+['🎮 {x} 🎮','Gaming'],['🏹 {x} 🏹','Gaming'],['🪽✦ {x} ✦🪽','Aesthetic'],
+['🫶 {x} 🫶','Love'],['💌 {x} 💌','Love'],['🌷 {x} 🌷','Cute']
+];
+function emojiStyledName(name, index){
+  const variants = [
+    s=>mapText(s,'bold'),
+    s=>mapText(s,'italic'),
+    s=>mapText(s,'boldItalic'),
+    s=>mapText(s,'script'),
+    s=>mapText(s,'boldScript'),
+    s=>mapText(s,'fraktur'),
+    s=>mapText(s,'boldFraktur'),
+    s=>mapText(s,'double'),
+    s=>mapText(s,'sansBold'),
+    s=>mapText(s,'sansItalic'),
+    s=>mapText(s,'mono'),
+    s=>mapText(s,'circled'),
+    s=>small(s),
+    s=>[...s].join(' '),
+    s=>[...s].join('・'),
+    s=>s.toUpperCase()
+  ];
+  return variants[index % variants.length](name);
+}
+emojiDesigns.forEach(([w,c],i)=>add('Emoji Design '+(i+1)+' · '+c,s=>w.replaceAll('{x}',emojiStyledName(s,i)),'Emoji designs'));
+const emojiCombos = [
+['🌙✨','Aesthetic'],['🦋💜','Cute'],['👑🔥','Royal'],['💎⚡','Luxury'],
+['🖤🥀','Dark'],['🎀🌸','Cute'],['🐉⚔️','Gaming'],['💗🫧','Love'],
+['☁️🪽','Aesthetic'],['🍒🍓','Cute'],['🪐🌟','Aesthetic'],['🎮⚡','Gaming'],
+['🏆💫','Royal'],['🧿🌙','Aesthetic'],['🐺🌑','Dark'],['💌💕','Love'],
+['🦅🔥','Gaming'],['🧸🎀','Cute'],['♛💎','Luxury'],['☠️⛓️','Dark']
+];
+emojiCombos.forEach(([em,c],i)=>add('Emoji Tag '+(i+1),s=>em+' '+emojiStyledName(s,i+5)+' '+em,'Emoji designs'));
+// Keep emoji examples at the top of the full list for easy discovery.
+const emojiStyleItems=styles.filter(x=>x.cat==='Emoji designs');
+for(let i=styles.length-1;i>=0;i--){if(styles[i].cat==='Emoji designs')styles.splice(i,1);}
+styles.unshift(...emojiStyleItems);
+
+function render(){const name=document.getElementById('keyword').value.trim();const cat=document.getElementById('category').value;const q=document.getElementById('search').value.toLowerCase();let list=styles.filter(x=>(cat==='All styles'||x.cat===cat)&&x.name.toLowerCase().includes(q));if(document.getElementById('sort').value==='az')list.sort((a,b)=>a.name.localeCompare(b.name));document.getElementById('count').textContent=list.length+' styles available';const grid=document.getElementById('fontgrid');grid.innerHTML='';list.forEach((st,i)=>{const value=name?st.fn(name):'';const card=document.createElement('article');card.className='fontcard';const head=document.createElement('div');head.className='fonthead';head.innerHTML='<span></span><span></span>';head.children[0].textContent=st.name;head.children[1].textContent=st.cat;const preview=document.createElement('div');preview.className='preview';preview.textContent=value||'Your stylish name will appear here';if(!name)preview.style.color='#8f849f';const actions=document.createElement('div');actions.className='actions';const copy=document.createElement('button');copy.className='smallbtn copy';copy.textContent='Copy style';copy.disabled=!name;copy.onclick=()=>copyText(value,copy);const plain=document.createElement('button');plain.className='smallbtn';plain.textContent='Copy plain';plain.disabled=!name;plain.onclick=()=>copyText(name,plain);actions.append(copy,plain);card.append(head,preview,actions);grid.append(card);});}
+async function copyText(t,b){try{await navigator.clipboard.writeText(t);b.textContent='Copied ✓';setTimeout(()=>b.textContent=b.classList.contains('copy')?'Copy style':'Copy plain',1300);}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove();b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy style',1300);}}
+document.getElementById('generate').onclick=render;document.getElementById('keyword').addEventListener('input',render);document.getElementById('category').onchange=render;document.getElementById('sort').onchange=render;document.getElementById('search').oninput=render;document.getElementById('copyAll').onclick=()=>{const n=document.getElementById('keyword').value.trim();if(!n){document.getElementById('keyword').focus();return;}copyText(styles.map(s=>s.name+': '+s.fn(n)).join('\n'),document.getElementById('copyAll'));};
+render();
+</script>
+<script data-cfasync="false" src="https://bicea.org/14/e0aa9889690613e9c38645c49528daf9"></script>
+</body></html>
